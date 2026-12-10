@@ -18,8 +18,18 @@ urlpatterns = [
     path('editar/<int:pk>/', views.editar_herramienta, name='editar_herramienta'),
     path('eliminar/<int:pk>/', views.eliminar_herramienta, name='eliminar_herramienta'),
     path("logout/", views.logout_view, name="logout"),
-    path("reporte-categoria/",views.reporte_categoria,name="reporte_categoria"),
-    path("reporte-stock/",views.reporte_stock,name="reporte_stock"),
+    path(
+        "reporte-categoria/excel/",
+        views.exportar_reporte_categoria,
+        name="exportar_reporte_categoria",
+    ),
+    path("reporte-categoria/", views.reporte_categoria, name="reporte_categoria"),
+    path(
+        "reporte-stock/excel/",
+        views.exportar_reporte_stock,
+        name="exportar_reporte_stock",
+    ),
+    path("reporte-stock/", views.reporte_stock, name="reporte_stock"),
     path("contacto/",views.contacto,name="contacto"),
     # rutas de detalle y carrito
 ]

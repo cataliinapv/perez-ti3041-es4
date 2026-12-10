@@ -1,6 +1,10 @@
 # Create your views here.
+from io import BytesIO
+
 from django.http import HttpResponse
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework_simplejwt.authentication import JWTAuthentication
@@ -185,15 +189,64 @@ def agregar_carrito(request, id):
 
 #reportes
 
+def _reporte_por_categoria():
+    return Herramienta.objects.values("categoria").annotate(
+        cantidad=Count("id"),
+        promedio_precio=Avg("precio"),
+    ).order_by("categoria")
+
+
+def _herramientas_stock_critico():
+    return Herramienta.objects.filter(stock__lt=10).order_by("stock")
+
+
+def _respuesta_excel(
+    nombre_archivo,
+    nombre_hoja,
+    encabezados,
+    filas,
+    formatos_numericos=None,
+):
+    libro = Workbook()
+    hoja = libro.active
+    hoja.title = nombre_hoja
+    hoja.append(encabezados)
+
+    for celda in hoja[1]:
+        celda.font = Font(bold=True, color="FFFFFF")
+        celda.fill = PatternFill(fill_type="solid", fgColor="1F4E78")
+
+    formatos_numericos = formatos_numericos or {}
+    for fila in filas:
+        hoja.append(fila)
+        for celda in hoja[hoja.max_row]:
+            if isinstance(celda.value, str):
+                celda.data_type = "s"
+            if celda.column in formatos_numericos:
+                celda.number_format = formatos_numericos[celda.column]
+
+    hoja.freeze_panes = "A2"
+    hoja.auto_filter.ref = hoja.dimensions
+    for columna in hoja.columns:
+        ancho = max(len(str(celda.value or "")) for celda in columna)
+        hoja.column_dimensions[columna[0].column_letter].width = min(ancho + 2, 40)
+
+    contenido = BytesIO()
+    libro.save(contenido)
+    respuesta = HttpResponse(
+        contenido.getvalue(),
+        content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    )
+    respuesta["Content-Disposition"] = f'attachment; filename="{nombre_archivo}"'
+    return respuesta
+
+
 def reporte_categoria(request):
 
     if not request.session.get("es_admin"):
         return redirect("login")
 
-    reporte = Herramienta.objects.values("categoria").annotate(
-        cantidad=Count("id"),
-        promedio_precio=Avg("precio")
-    )
+    reporte = _reporte_por_categoria()
 
     return render(
         request,
@@ -201,20 +254,55 @@ def reporte_categoria(request):
         {"reporte": reporte}
     )
 
+
+def exportar_reporte_categoria(request):
+    if not request.session.get("es_admin"):
+        return redirect("login")
+
+    reporte = _reporte_por_categoria()
+    filas = (
+        (item["categoria"], item["cantidad"], item["promedio_precio"])
+        for item in reporte
+    )
+    return _respuesta_excel(
+        "reporte_categoria.xlsx",
+        "Por categoría",
+        ("Categoría", "Cantidad", "Promedio precio"),
+        filas,
+        {3: '"$"#,##0.00'},
+    )
+
+
 def reporte_stock(request):
 
     if not request.session.get("es_admin"):
         return redirect("login")
 
-    herramientas = Herramienta.objects.filter(
-        stock__lt=10
-    ).order_by("stock")
+    herramientas = _herramientas_stock_critico()
 
     return render(
         request,
         "catalogo/reporte_stock.html",
         {"herramientas": herramientas}
     )
+
+
+def exportar_reporte_stock(request):
+    if not request.session.get("es_admin"):
+        return redirect("login")
+
+    herramientas = _herramientas_stock_critico()
+    filas = (
+        (herramienta.nombre, herramienta.stock)
+        for herramienta in herramientas
+    )
+    return _respuesta_excel(
+        "reporte_stock.xlsx",
+        "Stock crítico",
+        ("Nombre", "Stock"),
+        filas,
+    )
+
 
 #consultadecliente por formulario de contacto
 

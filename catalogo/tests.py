@@ -1,6 +1,9 @@
+from io import BytesIO
+
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
+from openpyxl import load_workbook
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 
 from .models import Herramienta
@@ -371,3 +374,107 @@ class ProductoApiTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 401)
+
+
+class ReportExcelTests(TestCase):
+    def setUp(self):
+        session = self.client.session
+        session["es_admin"] = True
+        session.save()
+
+    def test_category_report_exports_xlsx_data(self):
+        Herramienta.objects.create(
+            nombre="Herramienta A",
+            categoria="Medición",
+            precio="10000.00",
+            stock=5,
+            marca="Prueba",
+        )
+        Herramienta.objects.create(
+            nombre="Herramienta B",
+            categoria="Medición",
+            precio="20000.00",
+            stock=7,
+            marca="Prueba",
+        )
+        Herramienta.objects.create(
+            nombre="Categoría de texto",
+            categoria="=1+1",
+            precio="1000.00",
+            stock=1,
+            marca="Prueba",
+        )
+
+        response = self.client.get(reverse("exportar_reporte_categoria"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response["Content-Type"],
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        )
+        self.assertIn("reporte_categoria.xlsx", response["Content-Disposition"])
+
+        hoja = load_workbook(BytesIO(response.content), data_only=True).active
+        self.assertEqual(
+            tuple(celda.value for celda in hoja[1]),
+            ("Categoría", "Cantidad", "Promedio precio"),
+        )
+        fila = next(
+            fila for fila in hoja.iter_rows(min_row=2, values_only=True)
+            if fila[0] == "Medición"
+        )
+        self.assertEqual(fila[1], 2)
+        self.assertEqual(float(fila[2]), 15000)
+        celda_texto = next(
+            celda
+            for fila in hoja.iter_rows(min_row=2)
+            for celda in fila
+            if celda.value == "=1+1"
+        )
+        self.assertEqual(celda_texto.data_type, "s")
+
+    def test_stock_report_exports_only_critical_stock(self):
+        Herramienta.objects.create(
+            nombre="Stock crítico",
+            categoria="Manual",
+            precio="10000.00",
+            stock=3,
+            marca="Prueba",
+        )
+        Herramienta.objects.create(
+            nombre="Stock suficiente",
+            categoria="Manual",
+            precio="10000.00",
+            stock=10,
+            marca="Prueba",
+        )
+
+        response = self.client.get(reverse("exportar_reporte_stock"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("reporte_stock.xlsx", response["Content-Disposition"])
+        hoja = load_workbook(BytesIO(response.content), data_only=True).active
+        self.assertEqual(
+            tuple(celda.value for celda in hoja[1]),
+            ("Nombre", "Stock"),
+        )
+        filas = list(hoja.iter_rows(min_row=2, values_only=True))
+        self.assertEqual(filas, [("Stock crítico", 3)])
+
+    def test_report_exports_require_admin_session(self):
+        self.client.session.flush()
+
+        for route_name in ("exportar_reporte_categoria", "exportar_reporte_stock"):
+            with self.subTest(route=route_name):
+                response = self.client.get(reverse(route_name))
+                self.assertRedirects(response, reverse("login"))
+
+    def test_report_pages_link_to_excel_downloads(self):
+        routes = (
+            ("reporte_categoria", "exportar_reporte_categoria"),
+            ("reporte_stock", "exportar_reporte_stock"),
+        )
+        for report_route, export_route in routes:
+            with self.subTest(report=report_route):
+                response = self.client.get(reverse(report_route))
+                self.assertContains(response, reverse(export_route))

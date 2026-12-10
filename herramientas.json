@@ -53,5 +53,445 @@
       "stock": 60,
       "marca": "Pretul"
     }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 41,
+    "fields": {
+      "nombre": "Llave dinamométrica",
+      "categoria": "Manual",
+      "precio": 35900,
+      "stock": 8,
+      "marca": "Truper"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 42,
+    "fields": {
+      "nombre": "Juego de llaves combinadas 12 piezas",
+      "categoria": "Manual",
+      "precio": 26900,
+      "stock": 14,
+      "marca": "Stanley"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 43,
+    "fields": {
+      "nombre": "Alicate de corte diagonal",
+      "categoria": "Manual",
+      "precio": 8900,
+      "stock": 25,
+      "marca": "Irwin"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 44,
+    "fields": {
+      "nombre": "Pelacables automático",
+      "categoria": "Manual",
+      "precio": 17900,
+      "stock": 12,
+      "marca": "Truper"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 45,
+    "fields": {
+      "nombre": "Llave de cadena para tubos",
+      "categoria": "Manual",
+      "precio": 15900,
+      "stock": 10,
+      "marca": "Bahco"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 46,
+    "fields": {
+      "nombre": "Juego de llaves Torx",
+      "categoria": "Manual",
+      "precio": 11900,
+      "stock": 18,
+      "marca": "Stanley"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 47,
+    "fields": {
+      "nombre": "Buscapolos digital",
+      "categoria": "Medición",
+      "precio": 4900,
+      "stock": 30,
+      "marca": "Fluke"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 48,
+    "fields": {
+      "nombre": "Cincel plano para concreto",
+      "categoria": "Corte",
+      "precio": 5900,
+      "stock": 24,
+      "marca": "Bahco"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 49,
+    "fields": {
+      "nombre": "Formón para madera",
+      "categoria": "Corte",
+      "precio": 8900,
+      "stock": 20,
+      "marca": "Stanley"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 50,
+    "fields": {
+      "nombre": "Arco de sierra ajustable",
+      "categoria": "Corte",
+      "precio": 12900,
+      "stock": 16,
+      "marca": "Truper"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 51,
+    "fields": {
+      "nombre": "Tijera de poda bypass",
+      "categoria": "Corte",
+      "precio": 11900,
+      "stock": 21,
+      "marca": "Bahco"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 52,
+    "fields": {
+      "nombre": "Cortapernos 450 mm",
+      "categoria": "Corte",
+      "precio": 24900,
+      "stock": 9,
+      "marca": "Irwin"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 53,
+    "fields": {
+      "nombre": "Cuchillo cartonero retráctil",
+      "categoria": "Corte",
+      "precio": 6500,
+      "stock": 32,
+      "marca": "Stanley"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 54,
+    "fields": {
+      "nombre": "Lima plana para metal",
+      "categoria": "Corte",
+      "precio": 5900,
+      "stock": 18,
+      "marca": "Bahco"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 55,
+    "fields": {
+      "nombre": "Cepillo manual para madera",
+      "categoria": "Manual",
+      "precio": 15900,
+      "stock": 11,
+      "marca": "Stanley"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 56,
+    "fields": {
+      "nombre": "Prensa rápida 300 mm",
+      "categoria": "Sujeción",
+      "precio": 11900,
+      "stock": 15,
+      "marca": "Irwin"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 57,
+    "fields": {
+      "nombre": "Sargento tipo F 600 mm",
+      "categoria": "Sujeción",
+      "precio": 14900,
+      "stock": 13,
+      "marca": "Truper"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 58,
+    "fields": {
+      "nombre": "Pinza de presión",
+      "categoria": "Sujeción",
+      "precio": 10900,
+      "stock": 20,
+      "marca": "Stanley"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 59,
+    "fields": {
+      "nombre": "Tornillo de banco giratorio",
+      "categoria": "Sujeción",
+      "precio": 39900,
+      "stock": 5,
+      "marca": "Truper"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 60,
+    "fields": {
+      "nombre": "Cinta métrica 8 m",
+      "categoria": "Medición",
+      "precio": 8900,
+      "stock": 30,
+      "marca": "Stanley"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 61,
+    "fields": {
+      "nombre": "Nivel láser autonivelante",
+      "categoria": "Medición",
+      "precio": 64900,
+      "stock": 6,
+      "marca": "Bosch"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 62,
+    "fields": {
+      "nombre": "Medidor láser 40 m",
+      "categoria": "Medición",
+      "precio": 79900,
+      "stock": 7,
+      "marca": "Bosch"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 63,
+    "fields": {
+      "nombre": "Calibre digital inoxidable",
+      "categoria": "Medición",
+      "precio": 22900,
+      "stock": 12,
+      "marca": "Mitutoyo"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 64,
+    "fields": {
+      "nombre": "Detector de voltaje sin contacto",
+      "categoria": "Medición",
+      "precio": 13900,
+      "stock": 18,
+      "marca": "Fluke"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 65,
+    "fields": {
+      "nombre": "Taladro percutor 750 W",
+      "categoria": "Eléctrica",
+      "precio": 69900,
+      "stock": 10,
+      "marca": "Bosch"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 66,
+    "fields": {
+      "nombre": "Rotomartillo SDS Plus",
+      "categoria": "Eléctrica",
+      "precio": 119900,
+      "stock": 4,
+      "marca": "Makita"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 67,
+    "fields": {
+      "nombre": "Atornillador inalámbrico 12 V",
+      "categoria": "Eléctrica",
+      "precio": 59900,
+      "stock": 9,
+      "marca": "Bosch"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 68,
+    "fields": {
+      "nombre": "Llave de impacto inalámbrica",
+      "categoria": "Eléctrica",
+      "precio": 149900,
+      "stock": 3,
+      "marca": "Makita"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 69,
+    "fields": {
+      "nombre": "Sierra caladora pendular",
+      "categoria": "Eléctrica",
+      "precio": 69900,
+      "stock": 7,
+      "marca": "Bosch"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 70,
+    "fields": {
+      "nombre": "Lijadora de banda",
+      "categoria": "Eléctrica",
+      "precio": 89900,
+      "stock": 5,
+      "marca": "Makita"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 71,
+    "fields": {
+      "nombre": "Aspiradora para taller",
+      "categoria": "Eléctrica",
+      "precio": 99900,
+      "stock": 6,
+      "marca": "Stanley"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 72,
+    "fields": {
+      "nombre": "Hidrolavadora compacta",
+      "categoria": "Eléctrica",
+      "precio": 139900,
+      "stock": 4,
+      "marca": "Bosch"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 73,
+    "fields": {
+      "nombre": "Compresor de aire 24 L",
+      "categoria": "Eléctrica",
+      "precio": 149900,
+      "stock": 3,
+      "marca": "Stanley"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 74,
+    "fields": {
+      "nombre": "Soldadora inverter 160 A",
+      "categoria": "Eléctrica",
+      "precio": 129900,
+      "stock": 5,
+      "marca": "Truper"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 75,
+    "fields": {
+      "nombre": "Extensión eléctrica 20 m",
+      "categoria": "Accesorios",
+      "precio": 15900,
+      "stock": 16,
+      "marca": "Stanley"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 76,
+    "fields": {
+      "nombre": "Enrollador de cable 15 m",
+      "categoria": "Accesorios",
+      "precio": 29900,
+      "stock": 9,
+      "marca": "Truper"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 77,
+    "fields": {
+      "nombre": "Juego de brocas para muro",
+      "categoria": "Accesorios",
+      "precio": 8900,
+      "stock": 30,
+      "marca": "Bosch"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 78,
+    "fields": {
+      "nombre": "Disco diamantado 115 mm",
+      "categoria": "Accesorios",
+      "precio": 7900,
+      "stock": 22,
+      "marca": "Makita"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 79,
+    "fields": {
+      "nombre": "Maleta rígida para herramientas",
+      "categoria": "Almacenamiento",
+      "precio": 34900,
+      "stock": 8,
+      "marca": "Stanley"
+    }
+  },
+  {
+    "model": "catalogo.herramienta",
+    "pk": 80,
+    "fields": {
+      "nombre": "Organizador modular de tornillos",
+      "categoria": "Almacenamiento",
+      "precio": 14900,
+      "stock": 17,
+      "marca": "Truper"
+    }
   }
 ]

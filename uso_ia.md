@@ -67,6 +67,25 @@ Se sugirió almacenar los nombres de los productos visitados en una lista dentro
 Adaptación realizada:
 Se integró la lógica en la vista de detalle de herramientas y se mostró la información en el template correspondiente.
 
+### Consulta 7
+Prompt:
+"Agregar 40 herramientas más al catálogo, cada una con su precio y categoría."
+
+Resumen de la respuesta:
+Se generaron 40 herramientas adicionales con precios de referencia en pesos chilenos y categorías consistentes con el catálogo existente.
+
+Adaptación realizada:
+Se añadieron los productos con IDs 41 al 80 al JSON del catálogo y al fixture de Django, manteniendo iguales sus nombres, precios, categorías, stock y marcas. Se cargaron los registros del fixture en la base de datos local para que aparezcan en el listado y la API.
+
+### Consulta 8
+Prompt:
+"Haz que los reportes sean exportables a Excel."
+
+Resumen de la respuesta:
+Se propuso generar archivos XLSX con openpyxl y mantener las consultas existentes para los reportes de categoría y stock crítico.
+
+Adaptación realizada:
+Se añadieron botones de descarga y endpoints protegidos por sesión de administrador. Se verificaron el contenido de los archivos, los permisos y las pruebas del catálogo.
 
 
 ###USO DE LA IA
