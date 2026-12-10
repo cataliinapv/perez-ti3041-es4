@@ -1,6 +1,9 @@
 # Create your views here.
 from django.http import HttpResponse
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
+from rest_framework import generics
+
+from .serializers import HerramientaSerializer
 
 def index(request):
     return redirect("herramientas")
@@ -296,3 +299,13 @@ def eliminar_del_carrito(request, id):
 def cancelar_compra(request):
     request.session["carrito"] = {}
     return redirect("ver_carrito")
+
+
+class ProductoListAPIView(generics.ListAPIView):
+    queryset = Herramienta.objects.all()
+    serializer_class = HerramientaSerializer
+
+
+class ProductoDetailAPIView(generics.RetrieveAPIView):
+    queryset = Herramienta.objects.all()
+    serializer_class = HerramientaSerializer

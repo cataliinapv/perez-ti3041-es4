@@ -11,7 +11,6 @@ class HerramientaAdmin(admin.ModelAdmin):
     list_filter = ("categoria", "marca")
 
 
-
 @admin.register(ConsultaCliente)
 class ConsultaClienteAdmin(admin.ModelAdmin):
     list_display = (
