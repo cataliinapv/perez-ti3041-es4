@@ -1,5 +1,6 @@
 # Create your views here.
 from io import BytesIO
+from decimal import Decimal, ROUND_HALF_UP
 
 from django.http import HttpResponse
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
@@ -18,7 +19,7 @@ import json
 from django.http import HttpResponseNotFound
 from pathlib import Path
 from django.shortcuts import render, redirect
-from .forms import ConsultaClienteForm
+from .forms import ConsultaClienteForm, RegistroClienteForm
 
 
 # catalogo/views.py
@@ -29,6 +30,25 @@ from .forms import HerramientaForm # Asegúrate de tener tu form creado
 from django.db.models import Count, Avg
 
 # --- ETAPA 1: CRUD DESDE LA WEB (Conectado a la BD) ---
+
+def _es_cliente(request):
+    return request.user.is_authenticated and not request.user.is_staff
+
+
+def _precios_para_cliente(request, precio):
+    precio_original = Decimal(str(precio)).quantize(Decimal("0.01"))
+    tiene_descuento = _es_cliente(request)
+    precio_final = precio_original
+    if tiene_descuento:
+        precio_final = (precio_original * Decimal("0.95")).quantize(
+            Decimal("0.01"),
+            rounding=ROUND_HALF_UP,
+        )
+    return {
+        "precio_original": precio_original,
+        "precio_final": precio_final,
+        "tiene_descuento": tiene_descuento,
+    }
 
 
 def crear_herramienta(request):
@@ -88,6 +108,11 @@ def listado_herramientas(request):
             herramienta.nombre,
             "/static/img/productos-ferreteria-gamero.webp",
         )
+        for campo, valor in _precios_para_cliente(
+            request,
+            herramienta.precio,
+        ).items():
+            setattr(herramienta, campo, valor)
 
     contexto = {
         "herramientas": herramientas,
@@ -153,6 +178,43 @@ def login_view(request):
 
     return render(request, "catalogo/login.html", {"mensaje": mensaje})
 
+
+def login_cliente_view(request):
+    mensaje = None
+
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None and not user.is_staff:
+            request.session.pop("es_admin", None)
+            auth_login(request, user)
+            return redirect("herramientas")
+
+        mensaje = "Credenciales de cliente inválidas"
+
+    return render(request, "catalogo/login_cliente.html", {"mensaje": mensaje})
+
+
+def registro_cliente_view(request):
+    if request.method == "POST":
+        form = RegistroClienteForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            request.session.pop("es_admin", None)
+            auth_login(
+                request,
+                user,
+                backend="django.contrib.auth.backends.ModelBackend",
+            )
+            return redirect("herramientas")
+    else:
+        form = RegistroClienteForm()
+
+    return render(request, "catalogo/registro_cliente.html", {"form": form})
+
+
 def logout_view(request):
     auth_logout(request)
     return redirect("herramientas")
@@ -173,6 +235,10 @@ def cargar_herramientas():
 def detalle_herramienta(request, id):
     herramientas = cargar_herramientas()
     herramienta = next((h for h in herramientas if h["id"] == id), None)
+    if herramienta is not None:
+        herramienta.update(
+            _precios_para_cliente(request, herramienta["precio"])
+        )
     return render(request, "catalogo/detalle.html", {"herramienta": herramienta})
 
 
@@ -339,12 +405,15 @@ def contacto(request):
 def ver_carrito(request):
     herramientas = cargar_herramientas()
     carrito = request.session.get("carrito", {})
-    items, total = [], 0
+    items, total = [], Decimal("0.00")
 
     for id, cantidad in carrito.items():
         herramienta = next((h for h in herramientas if h["id"] == int(id)), None)
         if herramienta:
-            subtotal = herramienta["precio"] * cantidad  # ✅ cálculo correcto
+            herramienta = dict(herramienta)
+            precios = _precios_para_cliente(request, herramienta["precio"])
+            herramienta.update(precios)
+            subtotal = precios["precio_final"] * cantidad
             items.append({
                 "herramienta": herramienta,
                 "cantidad": cantidad,
@@ -361,13 +430,22 @@ def confirmar_compra(request):
     herramientas = cargar_herramientas()
     carrito = request.session.get("carrito", {})
     mensajes = []
+    tiene_descuento = _es_cliente(request)
 
     for id, cantidad in carrito.items():
         herramienta = next((h for h in herramientas if h["id"] == int(id)), None)
         if herramienta:
             if herramienta["stock"] >= cantidad:
                 herramienta["stock"] -= cantidad
-                mensajes.append(f"Compra realizada: {herramienta['nombre']} x{cantidad}")
+                precios = _precios_para_cliente(request, herramienta["precio"])
+                subtotal = precios["precio_final"] * cantidad
+                mensaje = (
+                    f"Compra realizada: {herramienta['nombre']} x{cantidad} "
+                    f"por ${subtotal:.2f}"
+                )
+                if tiene_descuento:
+                    mensaje += " (incluye 5% de descuento para clientes)"
+                mensajes.append(mensaje)
             else:
                 mensajes.append(f"No hay stock suficiente de {herramienta['nombre']}")
 

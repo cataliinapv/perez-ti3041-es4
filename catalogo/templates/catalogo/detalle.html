@@ -7,7 +7,13 @@
         <img class="detail-image" src="{{ herramienta.imagen }}" alt="{{ herramienta.nombre }}">
         <div>
             <h2>{{ herramienta.nombre }}</h2>
-            <p class="detail-price">${{ herramienta.precio }}</p>
+            <div class="price-stack detail-prices">
+                {% if herramienta.tiene_descuento %}
+                    <span class="price-original">Antes: ${{ herramienta.precio_original }}</span>
+                    <span class="discount-badge">5% descuento cliente</span>
+                {% endif %}
+                <p class="detail-price">${{ herramienta.precio_final }}</p>
+            </div>
             <ul class="detail-info">
                 <li><strong>Categoría</strong><span>{{ herramienta.categoria }}</span></li>
                 <li><strong>Marca</strong><span>{{ herramienta.marca }}</span></li>

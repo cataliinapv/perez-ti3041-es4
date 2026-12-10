@@ -97,6 +97,26 @@ Se recomendó reutilizar las fotografías locales disponibles y asociarlas con l
 Adaptación realizada:
 Se asignaron imágenes locales diferentes a las herramientas nuevas y se conectaron las imágenes del catálogo JSON con las tarjetas que se muestran desde la base de datos. Para productos sin foto específica se conserva una imagen de respaldo.
 
+### Consulta 10
+Prompt:
+"Ayudar a conectar el proyecto Django con MySQL Workbench 8.0."
+
+Resumen de la respuesta:
+Se explicó que Workbench es el cliente visual y que Django necesita un servidor MySQL activo y un controlador compatible.
+
+Adaptación realizada:
+Se configuró el proyecto para usar MySQL mediante variables de entorno, se mantuvo SQLite como opción predeterminada y se añadió PyMySQL. Workbench confirmó que el servidor local responde; para completar la conexión de Django resta crear la base de datos y el usuario de aplicación y configurar sus credenciales en el entorno local.
+
+### Consulta 11
+Prompt:
+"Crear inicio de sesión y registro para clientes, con un 5% de descuento en las herramientas."
+
+Resumen de la respuesta:
+Se propuso registrar clientes con nombre, apellido, RUT, correo, usuario y contraseña, y aplicar el descuento en catálogo, detalle, carrito y confirmación de compra.
+
+Adaptación realizada:
+Se añadió un perfil de cliente con RUT validado y único, rutas y plantillas separadas del acceso administrativo, un acceso con icono y cálculo del precio con descuento sin modificar los precios originales.
+
 
 ###USO DE LA IA
 

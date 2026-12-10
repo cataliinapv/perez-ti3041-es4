@@ -42,7 +42,13 @@
                     <span class="product-category">{{ herramienta.categoria }}</span>
                     <h3><a href="{% url 'detalle_herramienta' herramienta.id %}">{{ herramienta.nombre }}</a></h3>
                     <div class="product-meta">
-                        <span class="product-price">${{ herramienta.precio }}</span>
+                        <div class="price-stack">
+                            {% if herramienta.tiene_descuento %}
+                                <span class="price-original">Antes: ${{ herramienta.precio_original }}</span>
+                                <span class="discount-badge">5% descuento cliente</span>
+                            {% endif %}
+                            <span class="product-price">${{ herramienta.precio_final }}</span>
+                        </div>
                         <span class="product-stock">{% if herramienta.stock > 0 %}{{ herramienta.stock }} unidades{% else %}Agotado{% endif %}</span>
                     </div>
                     <div class="product-meta"><span class="product-brand">Marca: {{ herramienta.marca }}</span></div>

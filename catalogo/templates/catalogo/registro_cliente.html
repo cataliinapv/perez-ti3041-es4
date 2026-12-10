@@ -1,0 +1,15 @@
+{% extends "catalogo/base.html" %}
+{% block title %}Registro de cliente | Taller Norte{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <span class="eyebrow">Taller Norte</span>
+    <h2>Crear cuenta de cliente</h2>
+    <p>Regístrate para acceder a tu cuenta y obtener un 5% de descuento.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-accent">Crear cuenta</button>
+    </form>
+    <p class="auth-links">¿Ya tienes cuenta? <a href="{% url 'login_cliente' %}">Inicia sesión</a></p>
+</section>
+{% endblock %}

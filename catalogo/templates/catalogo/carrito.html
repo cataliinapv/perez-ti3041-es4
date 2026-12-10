@@ -10,7 +10,15 @@
                 {% for item in items %}
                 <tr>
                     <td><strong>{{ item.herramienta.nombre }}</strong></td><td>{{ item.cantidad }}</td>
-                    <td>${{ item.herramienta.precio }}</td><td>${{ item.subtotal }}</td>
+                    <td>
+                        <div class="price-stack">
+                            {% if item.herramienta.tiene_descuento %}
+                                <span class="price-original">Antes: ${{ item.herramienta.precio_original }}</span>
+                            {% endif %}
+                            <strong>${{ item.herramienta.precio_final }}</strong>
+                        </div>
+                    </td>
+                    <td>${{ item.subtotal }}</td>
                     <td><a class="mini-btn delete-btn" href="{% url 'eliminar_del_carrito' item.herramienta.id %}">Quitar una unidad</a></td>
                 </tr>
                 {% endfor %}

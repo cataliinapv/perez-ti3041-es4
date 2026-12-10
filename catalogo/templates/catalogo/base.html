@@ -29,8 +29,19 @@
                 <a href="{% url 'reporte_categoria' %}">Categorías</a>
                 <a href="{% url 'reporte_stock' %}">Stock crítico</a>
                 <a href="{% url 'logout' %}" class="nav-logout">Cerrar sesión</a>
+            {% elif request.user.is_authenticated %}
+                <span class="nav-user">Hola, {{ request.user.first_name|default:request.user.username }}</span>
+                <a href="{% url 'logout' %}" class="nav-logout">Cerrar sesión</a>
             {% else %}
-                <a href="{% url 'login' %}" class="nav-login">Acceso admin</a>
+                <a href="{% url 'login_cliente' %}" class="nav-login nav-icon-link" aria-label="Iniciar sesión de cliente">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="9" cy="8" r="3.5"></circle>
+                        <path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 8h5m-2.5-2.5L22 8l-2.5 2.5"></path>
+                    </svg>
+                    <span>Iniciar sesión</span>
+                </a>
+                <a href="{% url 'registro_cliente' %}">Registrarse</a>
+                <a href="{% url 'login' %}">Acceso admin</a>
             {% endif %}
         </nav>
     </header>

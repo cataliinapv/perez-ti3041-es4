@@ -1,4 +1,5 @@
 from django.db import models
+from django.conf import settings
 
 class Herramienta(models.Model):
     nombre = models.CharField(max_length=100)
@@ -9,6 +10,17 @@ class Herramienta(models.Model):
 
     def __str__(self):
         return self.nombre
+
+class PerfilCliente(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="perfil_cliente",
+    )
+    rut = models.CharField(max_length=9, unique=True)
+
+    def __str__(self):
+        return self.user.get_username()
 
 class ConsultaCliente(models.Model):
     nombre = models.CharField(max_length=100)

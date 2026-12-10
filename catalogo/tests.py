@@ -1,4 +1,5 @@
 from io import BytesIO
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -6,7 +7,7 @@ from django.urls import reverse
 from openpyxl import load_workbook
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 
-from .models import Herramienta
+from .models import Herramienta, PerfilCliente
 from .serializers import HerramientaSerializer
 
 
@@ -42,6 +43,156 @@ class LoginViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Credenciales inválidas")
         self.assertNotIn("es_admin", self.client.session)
+
+
+class ClienteAuthAndDiscountTests(TestCase):
+    def setUp(self):
+        self.user_data = {
+            "first_name": "Catalina",
+            "last_name": "Pérez",
+            "rut": "12.345.678-5",
+            "email": "catalina@example.test",
+            "username": "cliente-cata",
+            "password1": "UnicaClave!2345",
+            "password2": "UnicaClave!2345",
+        }
+
+    def test_registration_creates_customer_profile_and_logs_in(self):
+        response = self.client.post(
+            reverse("registro_cliente"),
+            self.user_data,
+        )
+
+        self.assertRedirects(response, reverse("herramientas"))
+        user = get_user_model().objects.get(username="cliente-cata")
+        self.assertEqual(user.first_name, "Catalina")
+        self.assertEqual(user.last_name, "Pérez")
+        self.assertEqual(user.email, "catalina@example.test")
+        self.assertFalse(user.is_staff)
+        self.assertEqual(user.perfil_cliente.rut, "123456785")
+        self.assertEqual(
+            self.client.session["_auth_user_id"],
+            str(user.pk),
+        )
+        self.assertNotIn("es_admin", self.client.session)
+
+    def test_registration_rejects_invalid_rut(self):
+        data = {**self.user_data, "rut": "12.345.678-4"}
+
+        response = self.client.post(reverse("registro_cliente"), data)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Ingresa un RUT chileno válido.")
+        self.assertFalse(
+            get_user_model().objects.filter(username="cliente-cata").exists()
+        )
+
+    def test_registration_requires_name_surname_and_email(self):
+        data = {
+            **self.user_data,
+            "first_name": "",
+            "last_name": "",
+            "email": "",
+        }
+
+        response = self.client.post(reverse("registro_cliente"), data)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context["form"].has_error("first_name"))
+        self.assertTrue(response.context["form"].has_error("last_name"))
+        self.assertTrue(response.context["form"].has_error("email"))
+        self.assertFalse(
+            get_user_model().objects.filter(username="cliente-cata").exists()
+        )
+
+    def test_customer_can_log_in_but_staff_cannot_use_customer_login(self):
+        customer = get_user_model().objects.create_user(
+            username="cliente",
+            password="secure-test-password",
+        )
+        PerfilCliente.objects.create(user=customer, rut="123456785")
+
+        response = self.client.post(
+            reverse("login_cliente"),
+            {"username": "cliente", "password": "secure-test-password"},
+        )
+
+        self.assertRedirects(response, reverse("herramientas"))
+        self.assertNotIn("es_admin", self.client.session)
+
+        self.client.logout()
+        staff_user = get_user_model().objects.create_user(
+            username="staff",
+            password="secure-test-password",
+            is_staff=True,
+        )
+        response = self.client.post(
+            reverse("login_cliente"),
+            {"username": staff_user.username, "password": "secure-test-password"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Credenciales de cliente inválidas")
+
+    def test_customer_discount_applies_to_catalog_detail_cart_and_checkout(self):
+        customer = get_user_model().objects.create_user(
+            username="cliente-descuento",
+            password="secure-test-password",
+        )
+        PerfilCliente.objects.create(user=customer, rut="98765433")
+        Herramienta.objects.create(
+            nombre="Taladro de prueba",
+            categoria="Eléctrica",
+            precio="10000.00",
+            stock=8,
+            marca="Demo",
+        )
+        self.client.force_login(customer)
+
+        catalog_response = self.client.get(reverse("herramientas"))
+        self.assertContains(catalog_response, "5% descuento cliente")
+        self.assertContains(catalog_response, "$10000.00")
+        self.assertContains(catalog_response, "$9500.00")
+
+        detail_response = self.client.get(
+            reverse("detalle_herramienta", args=[1])
+        )
+        self.assertContains(detail_response, "$8500.00")
+        self.assertContains(detail_response, "$8075.00")
+
+        session = self.client.session
+        session["carrito"] = {"1": 2}
+        session.save()
+        cart_response = self.client.get(reverse("ver_carrito"))
+        self.assertContains(cart_response, "$8075.00")
+        self.assertContains(cart_response, "$16150.00")
+
+        with patch("catalogo.views.guardar_herramientas"):
+            checkout_response = self.client.get(reverse("confirmar_compra"))
+        self.assertContains(checkout_response, "por $16150.00")
+        self.assertContains(checkout_response, "5% de descuento para clientes")
+
+    def test_anonymous_and_staff_users_do_not_receive_customer_discount(self):
+        Herramienta.objects.create(
+            nombre="Taladro de prueba",
+            categoria="Eléctrica",
+            precio="10000.00",
+            stock=8,
+            marca="Demo",
+        )
+
+        anonymous_response = self.client.get(reverse("herramientas"))
+        self.assertContains(anonymous_response, "$10000.00")
+        self.assertNotContains(anonymous_response, "5% descuento cliente")
+
+        staff_user = get_user_model().objects.create_user(
+            username="staff-price",
+            password="secure-test-password",
+            is_staff=True,
+        )
+        self.client.force_login(staff_user)
+        staff_response = self.client.get(reverse("herramientas"))
+        self.assertContains(staff_response, "$10000.00")
+        self.assertNotContains(staff_response, "5% descuento cliente")
 
 
 class SimpleJWTEndpointTests(TestCase):

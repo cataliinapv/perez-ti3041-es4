@@ -63,6 +63,9 @@ button, input, select, textarea { font: inherit; }
 .site-nav a:hover { color: #fff; background: rgba(255,255,255,.1); }
 .site-nav .nav-login, .site-nav .nav-logout { color: #fff; background: var(--orange); }
 .site-nav .nav-login:hover, .site-nav .nav-logout:hover { color: #fff; background: var(--orange-dark); }
+.nav-icon-link { display: inline-flex; align-items: center; gap: 7px; }
+.nav-icon-link svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav-user { padding: 0 8px; color: #dce4de; font-size: 13px; font-weight: 600; }
 .nav-divider { width: 1px; height: 24px; margin: 0 6px; background: rgba(255,255,255,.24); }
 
 .page-shell { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0 72px; flex: 1; }
@@ -130,6 +133,9 @@ p { color: var(--muted); }
 .product-card h3 a { color: var(--ink); }
 .product-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 9px 0; }
 .product-price { color: var(--green); font: 800 18px 'Manrope', sans-serif; }
+.price-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.price-original { color: var(--muted); font-size: 12px; text-decoration: line-through; }
+.discount-badge { padding: 2px 6px; border-radius: 4px; background: var(--green-soft); color: var(--green); font-size: 10px; font-weight: 800; }
 .product-stock { padding: 4px 8px; border-radius: 5px; background: var(--green-soft); color: var(--green); font-size: 10px; font-weight: 700; }
 .product-brand { color: var(--muted); font-size: 12px; font-weight: 600; }
 .out-of-stock .product-stock { color: var(--danger); background: #f8e9e7; }
@@ -163,11 +169,14 @@ input:focus, select:focus, textarea:focus { border-color: var(--green); box-shad
 .auth-card { max-width: 440px; margin: 20px auto; padding: 34px; }
 .auth-card h1, .auth-card h2 { text-align: center; }
 .auth-card .btn { width: 100%; margin-top: 20px; }
+.auth-links { margin: 18px 0 0; text-align: center; font-size: 13px; }
 .alert { margin: 14px 0; padding: 12px 14px; border-radius: 7px; color: var(--danger); background: #f8e9e7; }
 .detail-card { overflow: hidden; padding: clamp(22px, 4vw, 40px); }
 .detail-layout { display: grid; grid-template-columns: minmax(220px, .9fr) 1.1fr; align-items: center; gap: 38px; }
 .detail-image { width: 100%; max-height: 440px; object-fit: cover; border-radius: 9px; background: #eeefe9; }
 .detail-price { color: var(--green); font: 800 28px 'Manrope', sans-serif; }
+.detail-prices { margin: 16px 0 24px; }
+.detail-prices .detail-price { margin: 0; }
 .detail-info li { margin: 8px 0; color: var(--muted); }
 .quantity-input { width: 90px !important; }
 .confirmation-list { padding-left: 20px; }
