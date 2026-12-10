@@ -478,3 +478,32 @@ class ReportExcelTests(TestCase):
             with self.subTest(report=report_route):
                 response = self.client.get(reverse(report_route))
                 self.assertContains(response, reverse(export_route))
+
+
+class HerramientaImageTests(TestCase):
+    def test_catalogue_shows_existing_photos_for_tools(self):
+        Herramienta.objects.create(
+            nombre="Taladro eléctrico",
+            categoria="Eléctrica",
+            precio="45990.00",
+            stock=10,
+            marca="Bosch",
+        )
+        Herramienta.objects.create(
+            nombre="Llave dinamométrica",
+            categoria="Manual",
+            precio="35900.00",
+            stock=8,
+            marca="Truper",
+        )
+
+        response = self.client.get(reverse("herramientas"))
+
+        self.assertContains(
+            response,
+            'src="/static/img/22.jpg" alt="Taladro eléctrico"',
+        )
+        self.assertContains(
+            response,
+            'src="/static/img/5.jpg" alt="Llave dinamométrica"',
+        )

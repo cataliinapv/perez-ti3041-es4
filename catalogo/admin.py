@@ -3,6 +3,10 @@ from django.contrib import admin
 from .models import Herramienta
 from .models import ConsultaCliente
 
+admin.site.site_header = "Taller Norte | Administración"
+admin.site.site_title = "Administración de Taller Norte"
+admin.site.index_title = "Gestión del catálogo"
+
 
 @admin.register(Herramienta)
 class HerramientaAdmin(admin.ModelAdmin):

@@ -1,339 +1,62 @@
 {% extends "catalogo/base.html" %}
 
-{% block title %}Listado de Herramientas{% endblock %}
+{% block title %}Catálogo de herramientas | Taller Norte{% endblock %}
 
 {% block content %}
-<style>
-    .catalog-shell {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-    }
+<section class="catalog-hero">
+    <span class="eyebrow">Equipamiento para cada proyecto</span>
+    <h1>Herramientas confiables. Trabajo bien hecho.</h1>
+    <p>Encuentra el equipo que necesitas para construir, reparar y crear con confianza.</p>
+</section>
 
-    .catalog-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        padding: 1.5rem 2rem;
-        background: linear-gradient(135deg, #f8fbff 0%, #edf5ff 100%);
-        border: 1px solid #dfeaf8;
-        border-radius: 20px;
-        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
-    }
-
-    .catalog-header h2 {
-        color: var(--primary, #0f172a);
-        font-size: clamp(1.5rem, 2vw, 2rem);
-        margin: 0;
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-    }
-
-    .catalog-header h2::before {
-        content: "🧰";
-        font-size: 1.8rem;
-    }
-
-    .btn-primary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(135deg, #1d4ed8, #2563eb);
-        color: #fff;
-        font-weight: 700;
-        border-radius: 999px;
-        padding: 0.8rem 1.2rem;
-        box-shadow: 0 10px 18px rgba(37, 99, 235, 0.22);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 22px rgba(37, 99, 235, 0.28);
-    }
-
-    .catalog-stats {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(180px, 1fr));
-        gap: 1rem;
-    }
-
-    .stat-card {
-        background: var(--panel, #fff);
-        border: 1px solid #e2e8f0;
-        border-radius: 16px;
-        padding: 1rem 1.2rem;
-        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .stat-card span {
-        color: var(--muted, #64748b);
-        font-size: 0.9rem;
-        font-weight: 600;
-    }
-
-    .stat-card strong {
-        font-size: 1.5rem;
-        color: var(--primary, #0f172a);
-    }
-
-    .catalog-panel {
-        background: var(--panel, #fff);
-        border: 1px solid #e2e8f0;
-        border-radius: 18px;
-        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
-        padding: 1.25rem 1.5rem;
-    }
-
-    .catalog-panel h3 {
-        margin-bottom: 0.8rem;
-        color: var(--primary, #0f172a);
-        font-size: 1.1rem;
-    }
-
-    .catalog-panel ul {
-        list-style: none;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.7rem;
-        margin: 0;
-        padding: 0;
-    }
-
-    .catalog-panel li {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        color: var(--text, #1f2937);
-        border-radius: 999px;
-        padding: 0.45rem 0.9rem;
-        font-size: 0.9rem;
-    }
-
-    .catalog-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 1.4rem;
-        margin-top: 0.5rem;
-    }
-
-    .product-card {
-        background: var(--panel, #fff);
-        border: 1px solid #e2e8f0;
-        border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 0 14px 24px rgba(15, 23, 42, 0.06);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .product-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 28px rgba(15, 23, 42, 0.09);
-    }
-
-    .product-card.out-of-stock {
-        border-color: #fecaca;
-        background: #fff8f8;
-    }
-
-    .product-image {
-        background: #f8fafc;
-        height: 180px;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .product-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .product-body {
-        padding: 1rem 1rem 1.1rem;
-    }
-
-    .product-category {
-        display: inline-block;
-        background: #e0f2fe;
-        color: #075985;
-        font-size: 0.74rem;
-        font-weight: 700;
-        padding: 0.3rem 0.7rem;
-        border-radius: 999px;
-        margin-bottom: 0.75rem;
-    }
-
-    .product-card h3 {
-        margin: 0 0 0.7rem;
-        font-size: 1.15rem;
-    }
-
-    .product-card h3 a {
-        color: var(--primary, #0f172a);
-        font-weight: 700;
-    }
-
-    .product-card h3 a:hover {
-        color: var(--secondary, #1d4ed8);
-    }
-
-    .product-meta {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.5rem;
-        margin-bottom: 0.8rem;
-    }
-
-    .product-price {
-        color: #15803d;
-        font-weight: 800;
-        font-size: 1.15rem;
-    }
-
-    .product-stock {
-        background: #ecfdf5;
-        color: #166534;
-        border-radius: 999px;
-        padding: 0.3rem 0.6rem;
-        font-size: 0.75rem;
-        font-weight: 700;
-    }
-
-    .product-card.out-of-stock .product-stock {
-        background: #fee2e2;
-        color: #991b1b;
-    }
-
-    .product-actions {
-        display: flex;
-        gap: 0.5rem;
-        flex-wrap: wrap;
-        margin-top: 0.8rem;
-    }
-
-    .mini-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
-        padding: 0.55rem 0.75rem;
-        font-size: 0.82rem;
-        font-weight: 700;
-        transition: transform 0.2s ease;
-    }
-
-    .mini-btn:hover {
-        transform: translateY(-1px);
-    }
-
-    .edit-btn {
-        background: #dbeafe;
-        color: #1d4ed8;
-    }
-
-    .delete-btn {
-        background: #fee2e2;
-        color: #b91c1c;
-    }
-
-    .empty-state {
-        background: #fff;
-        border: 1px dashed #cbd5e1;
-        border-radius: 18px;
-        padding: 2rem;
-        text-align: center;
-        color: var(--muted, #64748b);
-        font-weight: 600;
-    }
-
-    @media (max-width: 700px) {
-        .catalog-header {
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .catalog-stats {
-            grid-template-columns: 1fr;
-        }
-    }
-</style>
-
-<div class="catalog-shell">
+<section class="catalog-shell">
     <div class="catalog-header">
-        <h2>Listado completo de herramientas</h2>
+        <div>
+            <span class="eyebrow">Tienda</span>
+            <h2>Catálogo de herramientas</h2>
+        </div>
         {% if request.session.es_admin %}
-            <a href="{% url 'crear_herramienta' %}" class="btn-primary">➕ Crear herramienta</a>
+            <a href="{% url 'crear_herramienta' %}" class="btn btn-accent">Agregar herramienta</a>
         {% endif %}
     </div>
 
     <div class="catalog-stats">
-        <div class="stat-card">
-            <span>Total</span>
-            <strong>{{ total }}</strong>
-        </div>
-        <div class="stat-card">
-            <span>Con stock</span>
-            <strong>{{ disponibles }}</strong>
-        </div>
+        <div class="stat-card"><span>Productos en catálogo</span><strong>{{ total }}</strong></div>
+        <div class="stat-card"><span>Disponibles para compra</span><strong>{{ disponibles }}</strong></div>
     </div>
 
     {% if request.session.es_admin %}
         <div class="catalog-panel">
-            <h3>Visitas al catálogo: {{ visitas }}</h3>
-            <h3>Últimos productos vistos</h3>
-            <ul>
-                {% for producto in ultimos %}
-                    <li>{{ producto }}</li>
-                {% empty %}
-                    <li>No hay productos vistos aún.</li>
-                {% endfor %}
-            </ul>
+            <h3>Actividad del catálogo</h3>
+            <p>Visitas en esta sesión: <strong>{{ visitas }}</strong></p>
         </div>
     {% endif %}
 
     <div class="catalog-grid">
         {% for herramienta in herramientas %}
             <article class="product-card {% if herramienta.stock == 0 %}out-of-stock{% endif %}">
-                <div class="product-image">
+                <a class="product-image" href="{% url 'detalle_herramienta' herramienta.id %}" aria-label="Ver {{ herramienta.nombre }}">
                     <img src="{{ herramienta.imagen }}" alt="{{ herramienta.nombre }}">
-                </div>
+                </a>
                 <div class="product-body">
                     <span class="product-category">{{ herramienta.categoria }}</span>
-                    <h3>
-                        <a href="{% url 'detalle_herramienta' herramienta.id %}">{{ herramienta.nombre }}</a>
-                    </h3>
+                    <h3><a href="{% url 'detalle_herramienta' herramienta.id %}">{{ herramienta.nombre }}</a></h3>
                     <div class="product-meta">
                         <span class="product-price">${{ herramienta.precio }}</span>
-                        <span class="product-stock">
-                            {% if herramienta.stock > 0 %}
-                                {{ herramienta.stock }} uds
-                            {% else %}
-                                Sin stock
-                            {% endif %}
-                        </span>
+                        <span class="product-stock">{% if herramienta.stock > 0 %}{{ herramienta.stock }} unidades{% else %}Agotado{% endif %}</span>
                     </div>
-                    <div class="product-meta">
-                        <span style="color: var(--muted, #64748b); font-size: 0.85rem; font-weight: 600;">Marca: {{ herramienta.marca }}</span>
-                    </div>
+                    <div class="product-meta"><span class="product-brand">Marca: {{ herramienta.marca }}</span></div>
                     {% if request.session.es_admin %}
                         <div class="product-actions">
-                            <a href="{% url 'editar_herramienta' herramienta.id %}" class="mini-btn edit-btn">✏️ Editar</a>
-                            <a href="{% url 'eliminar_herramienta' herramienta.id %}" class="mini-btn delete-btn">🗑️ Eliminar</a>
+                            <a href="{% url 'editar_herramienta' herramienta.id %}" class="mini-btn">Editar</a>
+                            <a href="{% url 'eliminar_herramienta' herramienta.id %}" class="mini-btn delete-btn">Eliminar</a>
                         </div>
                     {% endif %}
                 </div>
             </article>
         {% empty %}
-            <div class="empty-state">No hay herramientas disponibles por el momento.</div>
+            <div class="empty-state">Todavía no hay herramientas en el catálogo.</div>
         {% endfor %}
     </div>
-</div>
+</section>
 {% endblock %}

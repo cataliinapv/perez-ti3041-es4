@@ -1,26 +1,16 @@
 {% extends "catalogo/base.html" %}
-
-{% block title %}Eliminar herramienta{% endblock %}
-
+{% block title %}Eliminar herramienta | Taller Norte{% endblock %}
 {% block content %}
-
-<h2>Eliminar herramienta</h2>
-
-<p>
-    ¿Seguro que deseas eliminar
-    <strong>{{ herramienta.nombre }}</strong>?
-</p>
-
-<form method="post">
-    {% csrf_token %}
-
-    <button type="submit">
-        Sí, eliminar
-    </button>
-
-    <a href="{% url 'listado_herramientas' %}">
-        Cancelar
-    </a>
-</form>
-
+<section class="form-panel">
+    <span class="eyebrow">Administración del catálogo</span>
+    <h2>Eliminar herramienta</h2>
+    <p>¿Confirmas que deseas eliminar <strong>{{ herramienta.nombre }}</strong>? Esta acción no se puede deshacer.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions">
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a class="btn btn-secondary" href="{% url 'listado_herramientas' %}">Cancelar</a>
+        </div>
+    </form>
+</section>
 {% endblock %}

@@ -366,7 +366,7 @@
     "precio": 35900,
     "stock": 8,
     "marca": "Truper",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/5.jpg"
   },
   {
     "id": 42,
@@ -375,7 +375,7 @@
     "precio": 26900,
     "stock": 14,
     "marca": "Stanley",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/6.jpg"
   },
   {
     "id": 43,
@@ -384,7 +384,7 @@
     "precio": 8900,
     "stock": 25,
     "marca": "Irwin",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/3.webp"
   },
   {
     "id": 44,
@@ -393,7 +393,7 @@
     "precio": 17900,
     "stock": 12,
     "marca": "Truper",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/4.jpg"
   },
   {
     "id": 45,
@@ -402,7 +402,7 @@
     "precio": 15900,
     "stock": 10,
     "marca": "Bahco",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/30.jpg"
   },
   {
     "id": 46,
@@ -411,7 +411,7 @@
     "precio": 11900,
     "stock": 18,
     "marca": "Stanley",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/7.jpg"
   },
   {
     "id": 47,
@@ -420,7 +420,7 @@
     "precio": 4900,
     "stock": 30,
     "marca": "Fluke",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/35.webp"
   },
   {
     "id": 48,
@@ -429,7 +429,7 @@
     "precio": 5900,
     "stock": 24,
     "marca": "Bahco",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/11.jpg"
   },
   {
     "id": 49,
@@ -438,7 +438,7 @@
     "precio": 8900,
     "stock": 20,
     "marca": "Stanley",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/15.jpg"
   },
   {
     "id": 50,
@@ -447,7 +447,7 @@
     "precio": 12900,
     "stock": 16,
     "marca": "Truper",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/12.jpg"
   },
   {
     "id": 51,
@@ -456,7 +456,7 @@
     "precio": 11900,
     "stock": 21,
     "marca": "Bahco",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/14.webp"
   },
   {
     "id": 52,
@@ -465,7 +465,7 @@
     "precio": 24900,
     "stock": 9,
     "marca": "Irwin",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/3.webp"
   },
   {
     "id": 53,
@@ -474,7 +474,7 @@
     "precio": 6500,
     "stock": 32,
     "marca": "Stanley",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/13.jpg"
   },
   {
     "id": 54,
@@ -483,7 +483,7 @@
     "precio": 5900,
     "stock": 18,
     "marca": "Bahco",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/11.jpg"
   },
   {
     "id": 55,
@@ -492,7 +492,7 @@
     "precio": 15900,
     "stock": 11,
     "marca": "Stanley",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/15.jpg"
   },
   {
     "id": 56,
@@ -501,7 +501,7 @@
     "precio": 11900,
     "stock": 15,
     "marca": "Irwin",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/17.jpg"
   },
   {
     "id": 57,
@@ -510,16 +510,16 @@
     "precio": 14900,
     "stock": 13,
     "marca": "Truper",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/17.jpg"
   },
   {
     "id": 58,
     "nombre": "Pinza de presión",
     "categoria": "Sujeción",
     "precio": 10900,
-    "stock": 20,
+    "stock": 19,
     "marca": "Stanley",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/3.webp"
   },
   {
     "id": 59,
@@ -528,7 +528,7 @@
     "precio": 39900,
     "stock": 5,
     "marca": "Truper",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/16.jpg"
   },
   {
     "id": 60,
@@ -537,7 +537,7 @@
     "precio": 8900,
     "stock": 30,
     "marca": "Stanley",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/18.jpg"
   },
   {
     "id": 61,
@@ -546,7 +546,7 @@
     "precio": 64900,
     "stock": 6,
     "marca": "Bosch",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/20.jpg"
   },
   {
     "id": 62,
@@ -555,7 +555,7 @@
     "precio": 79900,
     "stock": 7,
     "marca": "Bosch",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/21.jpg"
   },
   {
     "id": 63,
@@ -564,7 +564,7 @@
     "precio": 22900,
     "stock": 12,
     "marca": "Mitutoyo",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/21.jpg"
   },
   {
     "id": 64,
@@ -573,7 +573,7 @@
     "precio": 13900,
     "stock": 18,
     "marca": "Fluke",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/35.webp"
   },
   {
     "id": 65,
@@ -582,7 +582,7 @@
     "precio": 69900,
     "stock": 10,
     "marca": "Bosch",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/22.jpg"
   },
   {
     "id": 66,
@@ -591,7 +591,7 @@
     "precio": 119900,
     "stock": 4,
     "marca": "Makita",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/22.jpg"
   },
   {
     "id": 67,
@@ -600,7 +600,7 @@
     "precio": 59900,
     "stock": 9,
     "marca": "Bosch",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/23.webp"
   },
   {
     "id": 68,
@@ -609,7 +609,7 @@
     "precio": 149900,
     "stock": 3,
     "marca": "Makita",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/23.webp"
   },
   {
     "id": 69,
@@ -618,7 +618,7 @@
     "precio": 69900,
     "stock": 7,
     "marca": "Bosch",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/27.jpg"
   },
   {
     "id": 70,
@@ -627,7 +627,7 @@
     "precio": 89900,
     "stock": 5,
     "marca": "Makita",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/25.jpg"
   },
   {
     "id": 71,
@@ -672,7 +672,7 @@
     "precio": 15900,
     "stock": 16,
     "marca": "Stanley",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/36.webp"
   },
   {
     "id": 76,
@@ -681,7 +681,7 @@
     "precio": 29900,
     "stock": 9,
     "marca": "Truper",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/36.webp"
   },
   {
     "id": 77,
@@ -690,7 +690,7 @@
     "precio": 8900,
     "stock": 30,
     "marca": "Bosch",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/7.jpg"
   },
   {
     "id": 78,
@@ -699,7 +699,7 @@
     "precio": 7900,
     "stock": 22,
     "marca": "Makita",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/24.webp"
   },
   {
     "id": 79,
@@ -708,7 +708,7 @@
     "precio": 34900,
     "stock": 8,
     "marca": "Stanley",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/37.webp"
   },
   {
     "id": 80,
@@ -717,6 +717,6 @@
     "precio": 14900,
     "stock": 17,
     "marca": "Truper",
-    "imagen": "/static/img/productos-ferreteria-gamero.webp"
+    "imagen": "/static/img/37.webp"
   }
 ]

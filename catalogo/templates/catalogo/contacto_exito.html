@@ -1,11 +1,10 @@
 {% extends "catalogo/base.html" %}
-
+{% block title %}Consulta recibida | Taller Norte{% endblock %}
 {% block content %}
-
-<h2>Consulta enviada correctamente</h2>
-
-<a href="{% url 'herramientas' %}">
-    Volver
-</a>
-
+<section class="panel success-panel">
+    <span class="eyebrow">Mensaje recibido</span>
+    <h2>Gracias por escribirnos</h2>
+    <p>Tu consulta quedó registrada. Nuestro equipo la revisará pronto.</p>
+    <a class="btn btn-accent" href="{% url 'herramientas' %}">Volver al catálogo</a>
+</section>
 {% endblock %}

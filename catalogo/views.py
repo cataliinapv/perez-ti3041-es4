@@ -70,20 +70,24 @@ def eliminar_herramienta(request, pk):
     return render(request, "catalogo/herramienta_confirm_delete.html", {"herramienta": herramienta})
 
 def listado_herramientas(request):
-    # Consulta todos los registros desde la BD
-    herramientas = Herramienta.objects.all()
-
-    contexto = {
-        "herramientas": herramientas,
-        "total": herramientas.count(),
-        "disponibles": herramientas.filter(stock__gt=0).count(),
-    }
-
     visitas = request.session.get("visitas", 0)
     visitas += 1
     request.session["visitas"] = visitas
 
     herramientas = Herramienta.objects.all()
+    imagenes_por_nombre = {
+        producto["nombre"]: producto["imagen"]
+        for producto in cargar_herramientas()
+    }
+    imagenes_por_nombre.update({
+        "Llave ajustable": "/static/img/5.jpg",
+        "Destornillador de precisión": "/static/img/10.jpg",
+    })
+    for herramienta in herramientas:
+        herramienta.imagen = imagenes_por_nombre.get(
+            herramienta.nombre,
+            "/static/img/productos-ferreteria-gamero.webp",
+        )
 
     contexto = {
         "herramientas": herramientas,

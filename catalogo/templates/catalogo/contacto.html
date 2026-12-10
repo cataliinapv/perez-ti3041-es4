@@ -1,19 +1,14 @@
 {% extends "catalogo/base.html" %}
-
+{% block title %}Contacto | Taller Norte{% endblock %}
 {% block content %}
-
-<h2>Formulario de contacto</h2>
-
-<form method="post">
-
-    {% csrf_token %}
-
-    {{ form.as_p }}
-
-    <button type="submit">
-        Enviar
-    </button>
-
-</form>
-
+<section class="form-panel">
+    <span class="eyebrow">Estamos para ayudarte</span>
+    <h2>Contáctanos</h2>
+    <p>Déjanos tu consulta y nos pondremos en contacto contigo.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-accent">Enviar consulta</button>
+    </form>
+</section>
 {% endblock %}

@@ -1,23 +1,16 @@
 {% extends "catalogo/base.html" %}
-
-{% block title %}Formulario Herramienta{% endblock %}
-
+{% block title %}Herramienta | Taller Norte{% endblock %}
 {% block content %}
-
-<h2>Herramienta</h2>
-
-<form method="post">
-    {% csrf_token %}
-
-    {{ form.as_p }}
-
-    <button type="submit">
-        Guardar
-    </button>
-
-    <a href="{% url 'listado_herramientas' %}">
-        Cancelar
-    </a>
-</form>
-
+<section class="form-panel">
+    <span class="eyebrow">Administración del catálogo</span>
+    <h2>Datos de la herramienta</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit" class="btn btn-accent">Guardar herramienta</button>
+            <a class="btn btn-secondary" href="{% url 'listado_herramientas' %}">Cancelar</a>
+        </div>
+    </form>
+</section>
 {% endblock %}

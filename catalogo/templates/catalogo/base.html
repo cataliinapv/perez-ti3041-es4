@@ -1,350 +1,48 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Catálogo Ferretería{% endblock %}</title>
-    <style>
-        :root {
-            --primary: #0f172a;
-            --primary-strong: #111827;
-            --secondary: #1d4ed8;
-            --accent: #f59e0b;
-            --accent-soft: #fef3c7;
-            --bg: #f3f6fb;
-            --panel: #ffffff;
-            --panel-alt: #eef4ff;
-            --text: #1f2937;
-            --muted: #64748b;
-            --success: #16a34a;
-            --danger: #dc2626;
-            --border: #dfe7f1;
-            --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            background: linear-gradient(180deg, #eef5ff 0%, var(--bg) 100%);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--primary) 0%, #183b6f 100%);
-            color: #fff;
-            padding: 1.2rem 2rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.2);
-            border-bottom: 4px solid var(--accent);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        header h1 {
-            font-size: clamp(1.5rem, 2vw, 2.2rem);
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin: 0;
-        }
-
-        header h1::before {
-            content: "🔧";
-            font-size: 1.8rem;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.7rem 1rem;
-            align-items: center;
-        }
-
-        nav a {
-            color: rgba(255,255,255,0.9);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.96rem;
-            padding: 0.6rem 1rem;
-            border-radius: 999px;
-            transition: all 0.25s ease;
-            border: 1px solid transparent;
-        }
-
-        nav a:hover {
-            background: rgba(255,255,255,0.08);
-            border-color: rgba(255,255,255,0.18);
-            transform: translateY(-1px);
-            color: #fff;
-        }
-
-        nav a:last-child {
-            background: linear-gradient(135deg, var(--accent), #fbbf24);
-            color: #111827;
-            font-weight: 700;
-            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
-        }
-
-        nav a:last-child:hover {
-            filter: brightness(1.05);
-            transform: translateY(-2px);
-        }
-
-        main {
-            flex: 1;
-            width: min(1200px, calc(100% - 2rem));
-            margin: 0 auto;
-            padding: 2rem 0 3rem;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(220px, 1fr));
-            gap: 1.5rem;
-            margin: 1rem 0 2.5rem;
-        }
-
-        .feature {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 1.8rem 1.2rem;
-            text-align: center;
-            box-shadow: var(--shadow);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent), #facc15);
-        }
-
-        .feature:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 28px rgba(15, 23, 42, 0.12);
-        }
-
-        .feature h3 {
-            font-size: 1.45rem;
-            color: var(--primary);
-            margin-bottom: 0.75rem;
-        }
-
-        .feature p {
-            color: var(--muted);
-            font-size: 0.98rem;
-        }
-
-        .feature:nth-child(1) h3::before,
-        .feature:nth-child(2) h3::before,
-        .feature:nth-child(3) h3::before {
-            display: inline-block;
-            margin-right: 0.5rem;
-        }
-
-        .feature:nth-child(1) h3::before { content: "🔨"; }
-        .feature:nth-child(2) h3::before { content: "💰"; }
-        .feature:nth-child(3) h3::before { content: "🤝"; }
-
-        .social {
-            text-align: center;
-            margin: 2.5rem 0 2.5rem;
-            padding: 2rem 1rem;
-            border-top: 2px dashed var(--border);
-            border-bottom: 2px dashed var(--border);
-            background: rgba(255,255,255,0.35);
-            border-radius: 18px;
-        }
-
-        .social h3 {
-            color: var(--primary);
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-        }
-
-        .social a {
-            display: inline-block;
-            margin: 0.35rem;
-            padding: 0.7rem 1.2rem;
-            background: var(--panel-alt);
-            color: var(--primary);
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.25s ease;
-        }
-
-        .social a:hover {
-            background: #fff;
-            border-color: var(--accent);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(245, 158, 11, 0.18);
-        }
-
-        .promo {
-            position: relative;
-            text-align: center;
-            padding: 4rem 1.5rem;
-            margin: 0 0 2.5rem;
-            border-radius: 28px;
-            background: url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
-            box-shadow: 0 18px 30px rgba(15, 23, 42, 0.12);
-            overflow: hidden;
-            min-height: 220px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .promo::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.68), rgba(29, 78, 216, 0.55));
-        }
-
-        .promo h3 {
-            position: relative;
-            z-index: 1;
-            color: #fff;
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-shadow: 0 5px 20px rgba(0,0,0,0.4);
-            animation: pulse-promo 2.2s ease-in-out infinite;
-        }
-
-        @keyframes pulse-promo {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-        }
-
-        .promo img {
-            display: none;
-        }
-
-        footer {
-            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
-            color: rgba(255,255,255,0.8);
-            text-align: center;
-            padding: 1.5rem 1rem;
-            margin-top: auto;
-            border-top: 4px solid var(--accent);
-        }
-
-        footer p {
-            margin: 0;
-            font-size: 0.92rem;
-        }
-
-        @media (max-width: 820px) {
-            header {
-                justify-content: center;
-                gap: 1rem;
-                text-align: center;
-                padding: 1rem 1.2rem;
-            }
-
-            nav {
-                justify-content: center;
-            }
-
-            .features {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 480px) {
-            nav a {
-                font-size: 0.82rem;
-                padding: 0.55rem 0.8rem;
-            }
-
-            .promo {
-                min-height: 180px;
-                padding: 3rem 1rem;
-            }
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17251f">
+    <title>{% block title %}Taller Norte | Ferretería{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <header>
-        <h1>Ferretería Online 2</h1>
-        <nav>
-            <a href="{% url 'herramientas' %}">Listado</a>
+    <header class="site-header">
+        <a class="brand" href="{% url 'herramientas' %}" aria-label="Taller Norte, inicio">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 40" focusable="false">
+                    <path d="M8 8h22l-3 7h-6v17h-5V15H8z" />
+                    <path class="brand-mark-accent" d="M16 26h5v6h-5z" />
+                </svg>
+            </span>
+            <span class="brand-copy"><strong>TALLER NORTE</strong><small>FERRETERÍA · HERRAMIENTAS</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+            <a href="{% url 'herramientas' %}">Catálogo</a>
             <a href="{% url 'contacto' %}">Contacto</a>
-            <a href="{% url 'login' %}">Login</a>
-            <a href="{% url 'ver_carrito' %}">Carrito 🛒</a>
-            {% if request.session.es_admin %}<a href="{% url 'logout' %}">Cerrar sesión</a>{% endif %}
-            {% if request.session.es_admin %}<a href="{% url 'reporte_categoria' %}">Reporte Categorías</a>{% endif %}
-            {% if request.session.es_admin %}<a href="{% url 'reporte_stock' %}">Stock Crítico</a>{% endif %}
-
+            <a href="{% url 'ver_carrito' %}">Carrito</a>
+            {% if request.session.es_admin %}
+                <span class="nav-divider" aria-hidden="true"></span>
+                <a href="{% url 'reporte_categoria' %}">Categorías</a>
+                <a href="{% url 'reporte_stock' %}">Stock crítico</a>
+                <a href="{% url 'logout' %}" class="nav-logout">Cerrar sesión</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="nav-login">Acceso admin</a>
+            {% endif %}
         </nav>
     </header>
 
-    <main>
-        <section class="features">
-    <div class="feature">
-        <h3>Variedad</h3>
-        <p>Encuentra todas las herramientas que necesitas en un solo lugar.</p>
-    </div>
-    <div class="feature">
-        <h3>Precios</h3>
-        <p>Ofertas exclusivas y precios perfectos para tu bolsillo.</p>
-    </div>
-    <div class="feature">
-        <h3>Confianza</h3>
-        <p>Compra segura y atención personalizada.</p>
-    </div>
-</section>
-
-<section class="social">
-    <h3>Síguenos en redes sociales</h3>
-    <a href="#">🌐 Facebook</a>
-    <a href="#">📸 Instagram</a>
-    <a href="#">🐦 Twitter</a>
-</section>
-
-<section class="promo">
-    <h3>¡Descubre nuestras ofertas!</h3>
-    <img src="/static/img/1680371760_De-que-forma-poner-una-ferreteria-Guia-para-sacarle.jpg" alt="Promoción Ferretería">
-</section>
-
-        {% block content %}
-        {% endblock %}
+    <main class="page-shell">
+        {% block content %}{% endblock %}
     </main>
 
-    <footer>
-        <p>© 2026 Ferretería Online - Proyecto Django - Servidor funcionando</p>
+    <footer class="site-footer">
+        <span class="footer-brand">TALLER NORTE</span>
+        <span>Herramientas para hacer que las cosas pasen.</span>
+        <span>© 2026</span>
     </footer>
 </body>
 </html>

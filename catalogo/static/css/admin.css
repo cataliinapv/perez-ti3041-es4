@@ -1,0 +1,56 @@
+:root {
+    --primary: #254b3b;
+    --secondary: #d8753d;
+    --accent: #d8753d;
+    --header-bg: #17251f;
+    --header-color: #fff;
+    --breadcrumbs-bg: #e9ebe5;
+    --breadcrumbs-fg: #526159;
+    --link-fg: #254b3b;
+    --link-hover-color: #b95e2e;
+    --hairline-color: #e2e6df;
+    --body-bg: #f5f5f0;
+    --darkened-bg: #f0f2ed;
+    --selected-row: #e8f0e9;
+    --button-bg: #254b3b;
+    --button-hover-bg: #17251f;
+    --default-button-bg: #d8753d;
+    --default-button-hover-bg: #b95e2e;
+    --close-button-bg: #68746d;
+    --close-button-hover-bg: #526159;
+    --delete-button-bg: #b3433b;
+    --delete-button-hover-bg: #96372f;
+}
+
+body, input, textarea, select, .button, input[type=submit], input[type=button], .submit-row input {
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+}
+body { background: #f5f5f0; }
+#header { border-bottom: 3px solid #d8753d; padding: 14px 28px; }
+#branding #site-name { font-size: 18px; font-weight: 800; letter-spacing: .025em; }
+#branding #site-name span { margin-left: 9px; color: #bdc9c0; font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+#branding a:focus, #branding a:hover { color: #f0a16e; }
+#user-tools { line-height: 2; }
+#user-tools a { border-bottom-color: rgba(255,255,255,.4); }
+#content { padding: 26px 32px; }
+#content h1 { margin-bottom: 18px; color: #1c2822; font-size: 28px; font-weight: 800; letter-spacing: -.035em; }
+#content-main, #content-related { border-radius: 10px; }
+.module, .inline-group { margin-bottom: 22px; border: 1px solid #e2e6df; border-radius: 9px; overflow: hidden; background: #fff; box-shadow: 0 12px 30px rgba(27,43,34,.05); }
+.module h2, .module caption, .inline-group h2 { padding: 12px 16px; color: white; background: #254b3b; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+.module table { border: 0; }
+#changelist { border: 1px solid #e2e6df; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 12px 30px rgba(27,43,34,.05); }
+#changelist-filter { border-left: 1px solid #e2e6df; background: #f8f9f6; }
+#changelist-filter h2 { background: #254b3b; color: white; }
+#changelist-filter li.selected a { color: #b95e2e; }
+#changelist table thead th { background: #f0f2ed; }
+#changelist table tbody tr:hover { background: #eef3ed; }
+div.breadcrumbs { padding: 11px 32px; font-size: 12px; }
+.object-tools a, a.addlink, .submit-row input.default { border-radius: 6px; }
+.submit-row { border: 1px solid #e2e6df; border-radius: 8px; }
+input, textarea, select, .vTextField { border-color: #cfd7cf !important; border-radius: 5px !important; }
+@media (max-width: 767px) {
+    #header { padding: 12px 16px; }
+    #content { padding: 18px 14px; }
+    div.breadcrumbs { padding: 10px 16px; }
+    #branding #site-name span { display: none; }
+}

@@ -87,6 +87,16 @@ Se propuso generar archivos XLSX con openpyxl y mantener las consultas existente
 Adaptación realizada:
 Se añadieron botones de descarga y endpoints protegidos por sesión de administrador. Se verificaron el contenido de los archivos, los permisos y las pruebas del catálogo.
 
+### Consulta 9
+Prompt:
+"Agregar fotos a las herramientas."
+
+Resumen de la respuesta:
+Se recomendó reutilizar las fotografías locales disponibles y asociarlas con los productos del catálogo.
+
+Adaptación realizada:
+Se asignaron imágenes locales diferentes a las herramientas nuevas y se conectaron las imágenes del catálogo JSON con las tarjetas que se muestran desde la base de datos. Para productos sin foto específica se conserva una imagen de respaldo.
+
 
 ###USO DE LA IA
 
