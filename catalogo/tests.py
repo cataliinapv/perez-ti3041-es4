@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
+from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 
 from .models import Herramienta
 from .serializers import HerramientaSerializer
@@ -40,6 +41,122 @@ class LoginViewTests(TestCase):
         self.assertNotIn("es_admin", self.client.session)
 
 
+class SimpleJWTEndpointTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="token-user",
+            password="secure-test-password",
+        )
+
+    def test_obtain_token_pair(self):
+        response = self.client.post(
+            reverse("token_obtain_pair"),
+            {"username": self.user.username, "password": "secure-test-password"},
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("access", response.json())
+        self.assertIn("refresh", response.json())
+        access_token = AccessToken(response.json()["access"])
+        refresh_token = RefreshToken(response.json()["refresh"])
+        self.assertEqual(access_token["exp"] - access_token["iat"], 5 * 60)
+        self.assertEqual(refresh_token["exp"] - refresh_token["iat"], 24 * 60 * 60)
+
+    def test_superuser_can_obtain_token_and_create_product(self):
+        superuser = get_user_model().objects.create_superuser(
+            username="root-api-test",
+            email="root-api-test@example.test",
+            password="secure-test-password",
+        )
+
+        token_response = self.client.post(
+            reverse("token_obtain_pair"),
+            {
+                "username": superuser.username,
+                "password": "secure-test-password",
+            },
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+        )
+
+        self.assertEqual(token_response.status_code, 200)
+        access_token = token_response.json()["access"]
+        response = self.client.post(
+            reverse("producto-list"),
+            {
+                "nombre": "Producto de prueba",
+                "categoria": "Herramientas manuales",
+                "precio": "12000.00",
+                "stock": 5,
+                "marca": "Prueba",
+            },
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+            HTTP_AUTHORIZATION="Bearer " + access_token,
+        )
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response["Content-Type"], "application/json")
+        self.assertTrue(
+            Herramienta.objects.filter(nombre="Producto de prueba").exists()
+        )
+
+    def test_refresh_access_token(self):
+        token_response = self.client.post(
+            reverse("token_obtain_pair"),
+            {"username": self.user.username, "password": "secure-test-password"},
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+        )
+
+        response = self.client.post(
+            reverse("token_refresh"),
+            {"refresh": token_response.json()["refresh"]},
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("access", response.json())
+        self.assertIn("refresh", response.json())
+
+        old_token_response = self.client.post(
+            reverse("token_refresh"),
+            {"refresh": token_response.json()["refresh"]},
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+        )
+        self.assertEqual(old_token_response.status_code, 401)
+
+    def test_blacklist_revokes_refresh_token(self):
+        token_response = self.client.post(
+            reverse("token_obtain_pair"),
+            {"username": self.user.username, "password": "secure-test-password"},
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+        )
+        refresh_token = token_response.json()["refresh"]
+
+        response = self.client.post(
+            reverse("token_blacklist"),
+            {"refresh": refresh_token},
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        refresh_response = self.client.post(
+            reverse("token_refresh"),
+            {"refresh": refresh_token},
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+        )
+        self.assertEqual(refresh_response.status_code, 401)
+
+
 class HerramientaSerializerTests(TestCase):
     def test_serializes_model_fields(self):
         herramienta = Herramienta.objects.create(
@@ -62,6 +179,10 @@ class HerramientaSerializerTests(TestCase):
 
 class ProductoApiTests(TestCase):
     def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="api-user",
+            password="secure-test-password",
+        )
         self.producto = Herramienta.objects.create(
             nombre="Taladro",
             categoria="Herramientas eléctricas",
@@ -69,6 +190,10 @@ class ProductoApiTests(TestCase):
             stock=8,
             marca="Demo",
         )
+
+    def jwt_headers(self):
+        token = AccessToken.for_user(self.user)
+        return {"HTTP_AUTHORIZATION": "Bearer " + str(token)}
 
     def test_list_products_returns_json_with_all_products(self):
         Herramienta.objects.create(
@@ -119,6 +244,7 @@ class ProductoApiTests(TestCase):
             },
             content_type="application/json",
             HTTP_ACCEPT="application/json",
+            **self.jwt_headers(),
         )
 
         self.assertEqual(response.status_code, 201)
@@ -139,6 +265,7 @@ class ProductoApiTests(TestCase):
             },
             content_type="application/json",
             HTTP_ACCEPT="application/json",
+            **self.jwt_headers(),
         )
 
         self.assertEqual(response.status_code, 200)
@@ -152,6 +279,7 @@ class ProductoApiTests(TestCase):
             {"stock": 3},
             content_type="application/json",
             HTTP_ACCEPT="application/json",
+            **self.jwt_headers(),
         )
 
         self.assertEqual(response.status_code, 200)
@@ -162,6 +290,7 @@ class ProductoApiTests(TestCase):
         response = self.client.delete(
             reverse("producto-detail", args=[self.producto.pk]),
             HTTP_ACCEPT="application/json",
+            **self.jwt_headers(),
         )
 
         self.assertEqual(response.status_code, 204)
@@ -175,6 +304,7 @@ class ProductoApiTests(TestCase):
             {"nombre": "Incompleto"},
             content_type="application/json",
             HTTP_ACCEPT="application/json",
+            **self.jwt_headers(),
         )
 
         self.assertEqual(response.status_code, 400)
@@ -191,6 +321,7 @@ class ProductoApiTests(TestCase):
             },
             content_type="application/json",
             HTTP_ACCEPT="application/json",
+            **self.jwt_headers(),
         )
 
         self.assertEqual(response.status_code, 400)
@@ -203,9 +334,40 @@ class ProductoApiTests(TestCase):
             {"precio": "-1.00"},
             content_type="application/json",
             HTTP_ACCEPT="application/json",
+            **self.jwt_headers(),
         )
 
         self.assertEqual(response.status_code, 400)
         self.assertIn("precio", response.json())
         self.producto.refresh_from_db()
         self.assertEqual(str(self.producto.precio), "45990.00")
+
+    def test_write_requests_require_a_valid_jwt(self):
+        responses = [
+            self.client.post(
+                reverse("producto-list"),
+                {},
+                content_type="application/json",
+            ),
+            self.client.patch(
+                reverse("producto-detail", args=[self.producto.pk]),
+                {"stock": 2},
+                content_type="application/json",
+            ),
+            self.client.delete(
+                reverse("producto-detail", args=[self.producto.pk]),
+            ),
+        ]
+
+        for response in responses:
+            self.assertEqual(response.status_code, 401)
+
+    def test_invalid_jwt_returns_401_for_write_request(self):
+        response = self.client.post(
+            reverse("producto-list"),
+            {},
+            content_type="application/json",
+            HTTP_AUTHORIZATION="Bearer invalid",
+        )
+
+        self.assertEqual(response.status_code, 401)

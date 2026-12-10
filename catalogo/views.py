@@ -2,6 +2,8 @@
 from django.http import HttpResponse
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from rest_framework import generics
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from .serializers import HerramientaSerializer
 
@@ -301,11 +303,19 @@ def cancelar_compra(request):
     return redirect("ver_carrito")
 
 
-class ProductoListAPIView(generics.ListCreateAPIView):
+class JWTProtectedWriteMixin:
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
+
+class ProductoListAPIView(JWTProtectedWriteMixin, generics.ListCreateAPIView):
     queryset = Herramienta.objects.all()
     serializer_class = HerramientaSerializer
 
 
-class ProductoDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+class ProductoDetailAPIView(
+    JWTProtectedWriteMixin,
+    generics.RetrieveUpdateDestroyAPIView,
+):
     queryset = Herramienta.objects.all()
     serializer_class = HerramientaSerializer
