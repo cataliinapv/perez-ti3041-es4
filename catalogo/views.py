@@ -301,11 +301,11 @@ def cancelar_compra(request):
     return redirect("ver_carrito")
 
 
-class ProductoListAPIView(generics.ListAPIView):
+class ProductoListAPIView(generics.ListCreateAPIView):
     queryset = Herramienta.objects.all()
     serializer_class = HerramientaSerializer
 
 
-class ProductoDetailAPIView(generics.RetrieveAPIView):
+class ProductoDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Herramienta.objects.all()
     serializer_class = HerramientaSerializer
